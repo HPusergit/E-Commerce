@@ -1,0 +1,52 @@
+<nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Barre de Navigation</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarColor03" aria-controls="navbarColor03" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarColor03">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link active" href="{{ path('app_accueil') }}">Accueil
+            <span class="visually-hidden">(current)</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ path('app_inscription') }}">Inscription</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ path('app_user_new') }}">Utilisateur</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle"
+             href="#"
+             id="navbarDropdown"
+             role="button"
+             data-bs-toggle="dropdown"
+             aria-expanded="false">
+            À propos
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+            <li><a class="dropdown-item" href="#presentation">Présentation</a></li>
+            <li><a class="dropdown-item" href="#equipe">Notre équipe</a></li>
+            <li><a class="dropdown-item" href="#mission">Notre mission</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#contact">Contact</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <form class="d-flex me-3">
+        <input class="form-control me-sm-2" type="search" placeholder="Recherche">
+        <button class="btn btn-secondary my-2 my-sm-0" type="submit">Recherche</button>
+      </form><a class='btn btn-success me-2' href='{{ path('app_panier') }}'>🛒 Panier</a><a class='btn btn-warning me-2' href='{{ path('app_user_index') }}'>👤 Compte</a>
+
+      <!-- Badge utilisateur connecté -->
+      {% if app.user %}
+        <span class="badge bg-dark fs-6 p-2">
+          👤 {{ app.user.firstname }} {{ app.user.lastname }}
+        </span>
+      {% endif %}
+    </div>
+  </div>
+</nav>

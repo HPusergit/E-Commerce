@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes adresses{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <h1 class="mb-4 text-center">Mes adresses</h1>
+
+    {% if app.user and app.user.adresses|length > 0 %}
+        <div class="row row-cols-1 row-cols-md-2 g-4">
+            {% for adresse in app.user.adresses %}
+                <div class="col">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Adresse #{{ adresse.id }}</h5>
+                            <p class="card-text">
+                                {{ adresse.rue }}<br>
+                                {{ adresse.ville }} - {{ adresse.codePostal }}<br>
+                                {{ adresse.pays }}
+                            </p>
+                        </div>
+                        <div class="card-footer d-flex justify-content-between">
+                            <a href="{{ path('app_adresse_edit', {'id': adresse.id}) }}" class="btn btn-warning btn-sm">
+                                Éditer
+                            </a>
+                            <a href="{{ path('app_adresse_delete', {'id': adresse.id}) }}" class="btn btn-danger btn-sm"
+                               onclick="return confirm('Voulez-vous vraiment supprimer cette adresse ?');">
+                                Supprimer
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center">
+            Vous n'avez encore aucune adresse.
+        </div>
+    {% endif %}
+
+    <div class="text-center mt-4">
+        <a href="{{ path('app_adresse_new') }}" class="btn btn-success">
+            Ajouter une nouvelle adresse
+        </a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,110 @@
+{% extends 'base.html.twig' %} 
+
+{% block title %}Page d'Accueil{% endblock %}
+
+{% block body %}
+
+<!-- Affichage utilisateur connecté en haut à droite -->
+<div class="container-fluid">
+    <div class="d-flex justify-content-end align-items-center mt-3 me-3">
+        {% if app.user %}
+            <div class="badge bg-dark fs-6 p-2">
+                👤 {{ app.user.firstname }} {{ app.user.lastname }}
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="text-center">Bienvenue sur le site E-Commerce !</h3>
+                </div>
+                <div class="card-body">
+                    <p class="text-center">
+                        <strong>
+                        Bienvenue sur notre site E-Commerce ! Nous sommes ravis de vous accueillir 
+                        dans notre communauté d'acheteurs passionnés. Avant de commencer vos achats, 
+                        nous vous invitons à lire attentivement les informations suivantes pour 
+                        garantir une expérience agréable et sécurisée.
+                        </strong>
+                    </p>
+                    <div class="text-center">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  <!-- Bootstrap JS -->
+  <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<div class="text-center my-4">
+  <h2>Collection 2025–2026</h2>
+</div>
+
+<div id="carouselMaillot" class="carousel carousel-dark slide">
+
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#carouselMaillot" data-bs-slide-to="0" class="active"></button>
+    <button type="button" data-bs-target="#carouselMaillot" data-bs-slide-to="1"></button>
+    <button type="button" data-bs-target="#carouselMaillot" data-bs-slide-to="2"></button>
+  </div>
+
+  <div class="carousel-inner text-center">
+
+    <div class="carousel-item active" data-bs-interval="10000">
+      <img src="https://images.footballfanatics.com/milwaukee-bucks/milwaukee-bucks-nike-2025/26-city-edition-swingman-jersey-cream-giannis-antetokounmpo-unisex_ss5_p-203567796+pv-1+u-rdfw6kxqd8zsbw0qa8hp+v-9ljkwlfe5fvxrgyjagbs.jpg?_hv=2&w=1018"
+           class="d-block mx-auto w-50"
+           alt="Maillot Milwaukee Bucks">
+      <div class="carousel-caption d-none d-md-block">
+        <h5>Maillot Milwaukee Bucks</h5>
+      </div>
+    </div>
+
+    <div class="carousel-item" data-bs-interval="2000">
+      <img src="https://images.footballfanatics.com/dallas-mavericks/dallas-mavericks-nike-2025/26-city-edition-swingman-jersey-black-kyrie-irving-unisex_ss5_p-203566510+pv-1+u-n8mohef9a1epyasvjsow+v-6jakqzqbtf1euhl4psxz.jpg?_hv=2&w=1018"
+           class="d-block mx-auto w-50"
+           alt="Maillot Dallas Mavericks">
+      <div class="carousel-caption d-none d-md-block">
+        <h5 style="color: grey;">Maillot Dallas Mavericks</h5>
+      </div>
+    </div>
+
+    <div class="carousel-item" data-bs-interval="3000">
+      <img src="https://images.footballfanatics.com/houston-rockets/houston-rockets-nike-association-edition-swingman-jersey-white-kevin-durant-unisex_ss5_p-203266462+pv-1+u-uqomrcch1mq7bxy6a0c0+v-vrbobsecz6mpuex5clsy.jpg?_hv=2&w=1018"
+           class="d-block mx-auto w-50"
+           alt="Maillot Houston Rockets">
+      <div class="carousel-caption d-none d-md-block">
+        <h5>Maillot Houston Rockets</h5>
+      </div>
+    </div>
+
+  </div>
+
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselMaillot" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselMaillot" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+
+</div>
+
+<h3><p>Collection chaussure Basket 2025-2026</p></h3>
+{% include 'caroussel.html.twig' %}
+
+<h3><p>Collection Accessoire Basket 2025-2026</p></h3>
+{% include 'caroussel2.html.twig' %}
+
+
+<div class="container mt-5"><div class="row">
+<div class="col-md-4"><div class="card"><div class="card-body"><h5>Maillot Milwaukee Bucks</h5><p>119.99 €</p><a href="{{ path('app_produit', {'id':1}) }}" class="btn btn-primary">Voir le produit</a></div></div></div>
+<div class="col-md-4"><div class="card"><div class="card-body"><h5>Maillot Dallas Mavericks</h5><p>109.99 €</p><a href="{{ path('app_produit', {'id':2}) }}" class="btn btn-primary">Voir le produit</a></div></div></div>
+<div class="col-md-4"><div class="card"><div class="card-body"><h5>Maillot Houston Rockets</h5><p>114.99 €</p><a href="{{ path('app_produit', {'id':3}) }}" class="btn btn-primary">Voir le produit</a></div></div></div>
+</div></div>
+
+{% endblock %}
